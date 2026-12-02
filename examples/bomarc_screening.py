@@ -228,64 +228,9 @@ def make_figures(baseline_results, sweep_results):
     """Generate two figures and save them as PNG files."""
 
     # ── Figure 1: Removal curves + bar chart ────────────────────────────────
-    fig = plt.figure(figsize=(14, 5))
-    gs = gridspec.GridSpec(1, 2, figure=fig, wspace=0.35)
-
-    ax_curves = fig.add_subplot(gs[0])
-    ax_bars   = fig.add_subplot(gs[1])
-
-    colors = {"PFOA": "#0ea5e9", "PFOS": "#8b5cf6", "PFBA": "#f59e0b"}
-    compounds = list(BOMARC_CONCENTRATIONS.keys())
-
-    for compound, data in baseline_results.items():
-        r = data["result"]
-        ax_curves.plot(
-            r["t_min"], r["removal"] * 100,
-            label=compound, color=colors[compound], linewidth=2,
-        )
-
-    ax_curves.axhline(90, color="#dc2626", linestyle="--", linewidth=1, label="90% target")
-    ax_curves.set_xlabel("Time (min)", fontsize=11)
-    ax_curves.set_ylabel("PFAS Removal (%)", fontsize=11)
-    ax_curves.set_title(
-        f"Photo-Fenton Removal Kinetics\n"
-        f"pH {FIELD_CONDITIONS['pH_model']}, {FIELD_CONDITIONS['temp_C']} °C, "
-        f"10 mM H₂O₂, 5 µM Fe²⁺",
-        fontsize=10,
-    )
-    ax_curves.legend(fontsize=9)
-    ax_curves.set_ylim(0, 105)
-    ax_curves.grid(True, alpha=0.3)
-    ax_curves.text(
-        0.02, 0.02,
-        "SCREENING MODEL — NOT VALIDATED",
-        transform=ax_curves.transAxes,
-        fontsize=7, color="#dc2626", alpha=0.6,
-    )
-
-    x = np.arange(len(compounds))
-    width = 0.35
-    fenton_pct = [baseline_results[c]["result"]["removal_final"] * 100 for c in compounds]
-    gac_pct    = [get_compound(c)["gac_removal_fraction"] * 100 for c in compounds]
-
-    b1 = ax_bars.bar(x - width/2, fenton_pct, width,
-                     label="Photo-Fenton (model)", color="#0ea5e9", alpha=0.85)
-    b2 = ax_bars.bar(x + width/2, gac_pct, width,
-                     label="GAC (literature)", color="#f59e0b", alpha=0.85)
-
-    for bar in list(b1) + list(b2):
-        h = bar.get_height()
-        ax_bars.text(bar.get_x() + bar.get_width()/2, h + 0.5,
-                     f"{int(h)}%", ha="center", va="bottom", fontsize=9, fontweight="600")
-
-    ax_bars.set_xticks(x)
-    ax_bars.set_xticklabels(compounds)
-    ax_bars.set_ylabel("Removal (%)", fontsize=11)
-    ax_bars.set_title("Photo-Fenton vs. GAC\nBaseline doses", fontsize=10)
-    ax_bars.set_ylim(0, 115)
-    ax_bars.legend(fontsize=9)
-    ax_bars.grid(True, alpha=0.3, axis="y")
-
+    fig = plt.figure(figsize=(8, 5))
+    ax_curves = fig.add_subplot(111)
+    
     fig.suptitle(
         "BOMARC Site PFAS Feasibility Screening  |  photofenton v1.0.0",
         fontsize=12, fontweight="bold", y=1.01,
