@@ -66,7 +66,7 @@ NY_MCL_NG_L = 10.0  # NY maximum contaminant level for PFOA, PFOS
 
 # ── Reagent unit costs (approximate commercial rates) ────────────────────────
 COSTS = {
-    "H2O2_per_mmol": 0.014,   # $/mmol H2O2 (~$0.47/L 30% H2O2)
+    "H2O2_per_mmol": 4.8e-5,   # $/mmol H2O2 (~$0.47/L 30% H2O2)
     "Fe_per_mmol":   0.0557,  # $/mmol FeSO4
     "UV_per_min":    0.008,   # $/min UV lamp operation
 }
