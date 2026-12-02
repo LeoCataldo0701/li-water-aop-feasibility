@@ -185,6 +185,7 @@ def run_dose_sweep():
             best = min(viable, key=lambda r: r["cost_per_L"])
             print(f"\n  {compound}: {len(viable)}/{len(rows)} dose combos reach 90% removal")
             print(f"    Cheapest:  H2O2={best['H2O2_mM']} mM, Fe={best['Fe_uM']} µM  "
+            print(f"    WCost estimates use pH 3.0 proxy. Site pH is 5.83 (outside model range).")
                   f"→ ${best['cost_per_L']:.4f}/L  "
                   f"(${best['cost_per_ug']:.4f}/µg)")
         else:
