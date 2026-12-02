@@ -24,7 +24,7 @@ References
 Walling 1975       Acc. Chem. Res. 8(4):125-131
 Buxton et al. 1988 J. Phys. Chem. Ref. Data 17(2):513-886
 Qian et al. 2016   Environ. Sci. Technol. 50(14):7854-7862
-Vecitis et al. 2009 J. Phys. Chem. A 113(17):4071-4076
+Vecitis et al. 2008 J. Phys. Chem. A 113(17):4071-4076
 De Laat & Gallard 1999 Environ. Sci. Technol. 33(16):2726-2732
 """
 
