@@ -77,6 +77,13 @@ enforces a validated pH range (2.5–3.5), raises errors on failed ODE integrati
 reports iron mass balance error on each run, and documents a known 15-fold
 underprediction of UV-driven PFOA removal in its test suite.
 
+No external users have adopted this package at the time of submission. 
+The intended users are environmental engineers and researchers conducting 
+preliminary feasibility assessments for photo-Fenton treatment at PFAS-contaminated 
+groundwater sites, particularly where reagent cost screening must precede 
+bench-scale experimental work. The BOMARC site case study demonstrates 
+the intended workflow.
+
 ## Comparison with existing tools
 
 General-purpose water treatment modeling frameworks do not implement
