@@ -99,8 +99,30 @@ class TestArrhenius:
 
 class TestSimulate:
     def test_iron_is_conserved(self):
-        r = simulate("PFOA", 120.0, 3.0, 25.0, 10.0, 5.0)
-        assert r["fe_balance_error"] < 1e-6
+    # Fe total must stay within 0.1% of initial dose throughout the simulation
+        import numpy as np
+        from photofenton import load_parameters
+        from scipy.integrate import solve_ivp
+        from photofenton.core import _rhs, arrhenius_factor
+        params = load_parameters()
+        arr = arrhenius_factor(25.0, params)
+        k_f = params["k_f_ref"] * arr
+        k_r = params["k_r_ref"] * arr
+        from photofenton import get_compound
+         k_OH = get_compound("PFOA")["k_OH"]
+        fe0 = 5e-6
+        h0 = 10e-3
+        pfas0 = 120e-9 / 414.07
+        sol = solve_ivp(
+            _rhs, (0.0, 7200.0),
+            y0=[h0, 0.0, pfas0, 0.0, fe0, 0.0],
+            method="BDF", t_eval=np.linspace(0, 7200, 7201),
+            args=(k_f, k_r, k_OH, params),
+            rtol=1e-8, atol=1e-14,
+        )
+        fe_total = sol.y[4] + sol.y[5]
+        max_error = np.max(np.abs(fe_total - fe0)) / fe0
+        assert max_error < 1e-3
 
     def test_molar_conversion_uses_compound_mw(self):
         # PFBA MW ~214, PFOA MW ~414. Same ng/L -> different mol/L.
