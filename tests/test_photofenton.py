@@ -109,7 +109,7 @@ class TestSimulate:
         k_f = params["k_f_ref"] * arr
         k_r = params["k_r_ref"] * arr
         from photofenton import get_compound
-         k_OH = get_compound("PFOA")["k_OH"]
+        k_OH = get_compound("PFOA")["k_OH"]
         fe0 = 5e-6
         h0 = 10e-3
         pfas0 = 120e-9 / 414.07
