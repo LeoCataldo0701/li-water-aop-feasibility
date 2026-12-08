@@ -35,6 +35,7 @@ from photofenton.core import (
     arrhenius_factor,
     parameter_sweep,
     sensitivity_analysis,
+    reagent_cost_consumed,
 )
 from photofenton.compounds import load_compounds, get_compound
 from photofenton.parameters import load_parameters, PARAM_STATUS
@@ -51,4 +52,5 @@ __all__ = [
     "load_parameters",
     "PARAM_STATUS",
     "sensitivity_analysis",
+    "reagent_cost_consumed",
 ]
