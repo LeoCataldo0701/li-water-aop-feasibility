@@ -259,3 +259,25 @@ def test_sensitivity_analysis_shape_and_direction():
     )
     assert len(rows) == 2
     assert rows[1]["removal_final"] <= rows[0]["removal_final"]
+
+# ── Consumed-H2O2 cost ──────────────────────────────────────────────────────
+
+from photofenton import reagent_cost_consumed
+
+
+def test_consumed_cost_hand_calculation():
+    fake = {
+        "t90_min": 10.0,
+        "t_min": np.array([0.0, 10.0]),
+        "H2O2_mM_t": np.array([10.0, 4.0]),  # 6 mM consumed
+    }
+    costs = {"H2O2_per_mmol": 0.01, "Fe_per_mmol": 0.05, "UV_per_min": 0.002}
+    expected = 6.0 * 0.01 + 5.0 * 1e-3 * 0.05 + 10.0 * 0.002
+    assert reagent_cost_consumed(fake, 5.0, costs) == pytest.approx(expected)
+
+
+def test_consumed_cost_none_when_target_missed():
+    fake = {"t90_min": None, "t_min": np.array([0.0]), "H2O2_mM_t": np.array([10.0])}
+    costs = {"H2O2_per_mmol": 0.01, "Fe_per_mmol": 0.05, "UV_per_min": 0.002}
+    assert reagent_cost_consumed(fake, 5.0, costs) is None
+
