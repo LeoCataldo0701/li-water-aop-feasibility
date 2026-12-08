@@ -2,7 +2,7 @@
 BOMARC Site PFAS Treatment Screening — Worked Example
 ======================================================
 This script reproduces a complete feasibility screening workflow using the
-photofenton package. It requires no Streamlit and can be run from the terminal:
+photofenton package. This can be run from the terminal:
 
     pip install git+https://github.com/LeoCataldo0701/li-water-aop-feasibility.git
     python examples/bomarc_screening.py
