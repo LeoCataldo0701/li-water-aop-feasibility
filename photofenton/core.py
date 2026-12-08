@@ -262,7 +262,32 @@ def reagent_cost_per_litre(
         + Fe_uM * 1e-3 * costs["Fe_per_mmol"]
         + t90_min * costs["UV_per_min"]
     )
+def reagent_cost_consumed(result: dict, Fe_uM: float, costs: dict) -> Optional[float]:
+    """Reagent cost in $/L using H2O2 actually consumed up to t90.
 
+    Parameters
+    ----------
+    result : dict
+        Output of simulate(). Must contain 't90_min', 't_min', and 'H2O2_mM_t'.
+    Fe_uM : float
+        Fe2+ dose in uM.
+    costs : dict
+        Keys: 'H2O2_per_mmol', 'Fe_per_mmol', 'UV_per_min'.
+
+    Returns
+    -------
+    float or None
+        Cost in $/L, or None if the 90% target was not reached.
+    """
+    t90 = result["t90_min"]
+    if t90 is None:
+        return None
+    h_t = result["H2O2_mM_t"]
+    idx = int(np.argmin(np.abs(result["t_min"] - t90)))
+    consumed_mM = float(h_t[0] - h_t[idx])
+    return (consumed_mM * costs["H2O2_per_mmol"]
+            + Fe_uM * 1e-3 * costs["Fe_per_mmol"]
+            + t90 * costs["UV_per_min"])
 
 def cost_per_ug_removed(pfas_ng_l: float, cost_per_L: Optional[float]) -> Optional[float]:
     """Reagent cost in dollars per microgram of PFAS removed.
