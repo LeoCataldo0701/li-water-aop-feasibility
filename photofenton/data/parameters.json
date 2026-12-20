@@ -33,7 +33,8 @@
     "value": 3.0e8,
     "units": "L/(mol*s)",
     "status": "placeholder",
-    "source": "Lumped intermediate scavenging. Assumed similar to k_scav. Not independently measured."
+    "source": "Lumped intermediate scavenging. Placeholder (~11x k_scav). Not independently measured."
+
   },
   "k_s": {
     "value": 2.0e4,
@@ -45,7 +46,8 @@
     "value": 5.0e-4,
     "units": "1/s",
     "status": "uncalibrated",
-    "source": "Representative UV-A lamp estimate. Scales with photon flux (E_p) and H2O2 molar absorption coefficient (epsilon = 18.6 L/(mol*cm) at 254 nm). Requires lamp spec to calibrate."
+    "source": "Representative UV-C (254 nm) lamp estimate. Scales with photon flux (E_p) and H2O2 molar absorption coefficient (epsilon = 18.6 L/(mol*cm) at 254 nm). Requires lamp spec to calibrate."
+
   },
   "k_hv_fe": {
     "value": 1.0e-2,
