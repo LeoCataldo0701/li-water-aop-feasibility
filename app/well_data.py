@@ -133,27 +133,40 @@ FIELD_CONDITIONS = {
     "source": "USGS Finkelstein et al. 2025"
 }
 
-# Lab-derived treatment constants
 TREATMENT_OPTIONS = {
     "carbon": {
-        "name": "Carbon Adsorption",
+        "name": "Granular Activated Carbon (GAC)",
         "removal_percent": 75,
-        "contact_time_min": 20,
-        "cost_per_liter": 0.25,
-        "description": "Standard municipal treatment",
-        "pros": ["Proven technology", "Lower cost", "Standard approach"],
-        "cons": ["Less effective on short-chain PFAS (PFNA)", "Requires frequent replacement"],
-        "why": "Activated carbon adsorbs PFOA well but struggles with PFNA variants"
+        "contact_time_min": None,
+        "cost_per_liter": None,
+        "description": "Literature adsorption benchmark (EPA 2020; Long et al. 2023)",
+        "pros": ["Established municipal technology", "Effective for long-chain PFAS (PFOA, PFOS, PFNA)"],
+        "cons": ["Poor removal of short-chain PFAS (PFBA ~22%)", "Transfers rather than destroys PFAS; requires media replacement"],
+        "why": "GAC adsorbs long-chain PFAS well via hydrophobic interactions but captures short-chain PFBA poorly.",
     },
     "photo_fenton": {
-        "name": "Photo-Fenton Advanced Oxidation",
-        "removal_percent": 90,
-        "contact_time_min": 45,
-        "cost_per_liter": 0.35,
-        "description": "Advanced oxidation process",
-        "pros": ["Handles all PFAS variants", "Faster degradation", "Destroys molecules (not just adsorbs)"],
-        "cons": ["Higher cost", "Requires UV equipment"],
-        "why": "Hydroxyl radicals destroy PFAS completely, including short-chain variants"
+        "name": "Photo-Fenton (Unvalidated Screening Model)",
+        "removal_percent": None,
+        "contact_time_min": None,
+        "cost_per_liter": None,
+        "description": "Homogeneous UV/Fenton screening model (pH 2.5–3.5 only)",
+        "pros": ["Destructive oxidation pathway", "Transparent parameter provenance"],
+        "cons": ["Unvalidated; underpredicts UV PFOA removal ~15x vs. Tang et al. (2012)", "Requires acidification below field pH (5.83) and UV energy"],
+        "why": "Use photofenton.simulate() outputs instead of hardcoded removal, time, or cost values.",
+    },
+}
+
+def format_crisis_message(well_name):
+    """Summarize the highest measured compound relative to the 10 ng/L benchmark."""
+    well = BOMARC_WELLS[well_name]
+    max_comp_name, max_comp_data = max(
+        well["compounds"].items(), key=lambda x: x[1]["level_ng_l"]
+    )
+    level = max_comp_data["level_ng_l"]
+    multiplier = level / well["safe_limit_ng_l"]
+    label = "benchmark" if max_comp_name == "PFBA" else "NY MCL"
+    return f"{max_comp_name} at {level} ng/L ({multiplier:.1f}x the {well['safe_limit_ng_l']} ng/L {label})"
+
     }
 }
 
@@ -165,10 +178,3 @@ def get_treatment_comparison():
     """Return both treatment options"""
     return TREATMENT_OPTIONS
 
-def format_crisis_message(well_name):
-    """Generate crisis alert message"""
-    well = BOMARC_WELLS[well_name]
-    max_comp_name, max_comp_data = max(well["compounds"].items(), key=lambda x: x[1]["level_ng_l"])
-    level = max_comp_data["level_ng_l"]
-    multiplier = level / well["safe_limit_ng_l"]
-    return f"{max_comp_name} at {level} ng/L — **{multiplier:.0f}x above safe limits**"
