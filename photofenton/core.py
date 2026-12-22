@@ -253,7 +253,7 @@ def reagent_cost_per_litre(
 
     Examples
     --------
-    >>> costs = {"H2O2_per_mmol": 0.014, "Fe_per_mmol": 0.0557, "UV_per_min": 0.008}
+    >>> costs = {"H2O2_per_mmol": 4.8e-5, "Fe_per_mmol": 0.0557, "UV_per_min": 0.008}
     >>> reagent_cost_per_litre(10.0, 5.0, 45.0, costs)
     """
     if t90_min is None:
@@ -354,7 +354,7 @@ def parameter_sweep(
 
     Examples
     --------
-    >>> costs = {"H2O2_per_mmol": 0.014, "Fe_per_mmol": 0.0557, "UV_per_min": 0.008}
+    >>> costs = {"H2O2_per_mmol": 4.8e-5, "Fe_per_mmol": 0.0557, "UV_per_min": 0.008}
     >>> rows = parameter_sweep("PFOA", 120.0, 3.0, 12.9,
     ...                        H2O2_mM_values=[5, 10, 20],
     ...                        Fe_uM_values=[2, 5, 10],
