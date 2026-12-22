@@ -34,7 +34,6 @@ from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
 
 # Allow running from the repo root without installing the package
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -47,6 +46,7 @@ from photofenton import (
     get_compound,
     load_parameters,
     PARAM_STATUS,
+    load_parameter_metadata,
 )
 
 # ── Site conditions (USGS Finkelstein et al. 2025) ──────────────────────────
@@ -65,19 +65,19 @@ BOMARC_CONCENTRATIONS = {
 NY_MCL_NG_L = 10.0  # NY maximum contaminant level for PFOA, PFOS
 
 # ── Reagent unit costs (approximate commercial rates) ────────────────────────
-COSTS = {
-    "H2O2_per_mmol": 4.8e-5,   # $/mmol H2O2 (~$0.47/L 30% H2O2)
-    "Fe_per_mmol":   0.0557,  # $/mmol FeSO4
-    "UV_per_min":    0.008,   # $/min UV lamp operation
-}
+COSTS = {"H2O2_per_mmol": 4.8e-5, "Fe_per_mmol": 0.0557, "UV_per_min": 0.008}
+# test_cost_matches_hand_calculation:
+expected = 10 * 4.8e-5 + 5e-3 * 0.0557 + 10 * 0.008
+
 
 
 def print_param_status():
     """Print a summary of which parameters are literature vs. estimated."""
     print("\n=== Parameter Status ===")
-    meta = load_parameters()
+    meta = load_parameter_metadata()
     for status, description in PARAM_STATUS.items():
-        print(f"\n  {status.upper()}: {description}")
+        names = [k for k, v in meta.items() if v.get("status") == status]
+        print(f"\n  {status.upper()} ({', '.join(names)}): {description}")
     print()
 
 
@@ -184,10 +184,10 @@ def run_dose_sweep():
         if viable:
             best = min(viable, key=lambda r: r["cost_per_L"])
             print(f"\n  {compound}: {len(viable)}/{len(rows)} dose combos reach 90% removal")
-            print(f"    Cheapest:  H2O2={best['H2O2_mM']} mM, Fe={best['Fe_uM']} µM  "
-            print(f"    WCost estimates use pH 3.0 proxy. Site pH is 5.83 (outside model range).")
-                  f"→ ${best['cost_per_L']:.4f}/L  "
-                  f"(${best['cost_per_ug']:.4f}/µg)")
+            print(f"    Cheapest: H2O2={best['H2O2_mM']} mM, Fe={best['Fe_uM']} µM "
+                  f"→ ${best['cost_per_L']:.4f}/L (${best['cost_per_ug']:.4f}/µg)")
+            print("    Cost estimates use pH 3.0 proxy. Site pH is 5.83 (outside model range).")
+
         else:
             print(f"\n  {compound}: 0/{len(rows)} dose combos reach 90% removal in 2h")
 
@@ -227,13 +227,22 @@ def save_summary_csv(baseline_results, outpath="bomarc_summary.csv"):
 
 def make_figures(baseline_results, sweep_results):
     """Generate two figures and save them as PNG files."""
+    compounds = list(baseline_results.keys())
 
-    # ── Figure 1: Removal curves + bar chart ────────────────────────────────
-    fig = plt.figure(figsize=(8, 5))
-    ax_curves = fig.add_subplot(111)
-    
+    fig, ax_curves = plt.subplots(figsize=(8, 5))
+    for compound, data in baseline_results.items():
+        r = data["result"]
+        ax_curves.plot(r["t_min"], r["removal"] * 100.0, linewidth=2, label=compound)
+    ax_curves.axhline(90.0, linestyle="--", color="gray", linewidth=1, label="90% target")
+    ax_curves.set_xlabel("Time (min)")
+    ax_curves.set_ylabel("PFAS Removal (%)")
+    ax_curves.set_ylim(0, 100)
+    ax_curves.set_title("Baseline Removal at pH 3.0, 12.9 °C (10 mM H₂O₂, 5 µM Fe²⁺)")
+    ax_curves.legend()
+    ax_curves.grid(alpha=0.3)
+
     fig.suptitle(
-        "BOMARC Site PFAS Feasibility Screening  |  photofenton v1.0.0",
+        "BOMARC Site PFAS Feasibility Screening | photofenton v1.0.0",
         fontsize=12, fontweight="bold", y=1.01,
     )
     plt.tight_layout()
@@ -241,12 +250,11 @@ def make_figures(baseline_results, sweep_results):
     print("  Figure 1 saved → bomarc_figure1_removal.png")
     plt.close(fig)
 
-    # ── Figure 2: Cost heatmaps from dose sweep ──────────────────────────────
-    H2O2_range = sorted(set(r["H2O2_mM"] for r in sweep_results["PFOA"]))
-    Fe_range   = sorted(set(r["Fe_uM"]   for r in sweep_results["PFOA"]))
+    H2O2_range = sorted(set(r["H2O2_mM"] for r in sweep_results[compounds[0]]))
+    Fe_range = sorted(set(r["Fe_uM"] for r in sweep_results[compounds[0]]))
 
     fig2, axes = plt.subplots(1, len(compounds), figsize=(14, 4), sharey=True)
-
+    axes = np.atleast_1d(axes)
     for ax, compound in zip(axes, compounds):
         rows = sweep_results[compound]
         grid = np.full((len(Fe_range), len(H2O2_range)), np.nan)
@@ -254,9 +262,7 @@ def make_figures(baseline_results, sweep_results):
             i = Fe_range.index(row["Fe_uM"])
             j = H2O2_range.index(row["H2O2_mM"])
             grid[i, j] = row["cost_per_L"] if row["cost_per_L"] is not None else np.nan
-
-        im = ax.imshow(grid, aspect="auto", origin="lower",
-                       cmap="YlOrRd_r", vmin=0)
+        im = ax.imshow(grid, aspect="auto", origin="lower", cmap="YlOrRd_r", vmin=0)
         ax.set_xticks(range(len(H2O2_range)))
         ax.set_xticklabels([str(v) for v in H2O2_range], fontsize=8)
         ax.set_yticks(range(len(Fe_range)))
@@ -267,13 +273,14 @@ def make_figures(baseline_results, sweep_results):
 
     axes[0].set_ylabel("Fe²⁺ (µM)", fontsize=9)
     fig2.suptitle(
-        "Reagent Cost Heatmap ($/L to 90% removal)  |  NaN = target not reached",
+        "Reagent Cost Heatmap ($/L to 90% removal) | NaN = target not reached",
         fontsize=11, fontweight="bold",
     )
     plt.tight_layout()
     fig2.savefig("bomarc_figure2_cost_heatmap.png", dpi=150, bbox_inches="tight")
     print("  Figure 2 saved → bomarc_figure2_cost_heatmap.png")
     plt.close(fig2)
+
 
 
 def main():
