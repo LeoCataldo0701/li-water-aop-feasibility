@@ -38,7 +38,11 @@ from photofenton.core import (
     reagent_cost_consumed,
 )
 from photofenton.compounds import load_compounds, get_compound
-from photofenton.parameters import load_parameters, PARAM_STATUS
+from photofenton.parameters import (
+    load_parameters,
+    load_parameter_metadata,
+    PARAM_STATUS,
+)
 
 __version__ = "1.0.0"
 __all__ = [
@@ -53,4 +57,5 @@ __all__ = [
     "PARAM_STATUS",
     "sensitivity_analysis",
     "reagent_cost_consumed",
+    "load_parameter_metadata",
 ]
