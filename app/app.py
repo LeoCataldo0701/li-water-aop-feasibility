@@ -621,7 +621,7 @@ elif page == "Compare Treatments":
                 user_H2O2 = st.slider("H₂O₂ dose (mM)", 1.0, 100.0, 10.0, 1.0)
                 user_Fe   = st.slider("Fe²⁺ dose (µM)", 0.1, 50.0, 5.0, 0.1)
             with ac2:
-                cost_H2O2_per_mmol = st.number_input("H₂O₂ ($/mmol)", value=0.014, format="%.4f")
+                cost_H2O2_per_mmol = st.number_input("H₂O₂ ($/mmol)", value=4.8e-5, format="%.4f")
                 cost_Fe_per_mmol   = st.number_input("Fe²⁺ ($/mmol)", value=0.0557, format="%.4f")
                 cost_UV_per_min    = st.number_input("UV ($/min)", value=0.008, format="%.4f")
             with ac3:
