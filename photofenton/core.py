@@ -5,7 +5,7 @@ Implements a 6-species batch photo-Fenton ODE system and reagent cost functions.
 All compound properties and kinetic parameters are loaded from the JSON data files
 in photofenton/data/, so new compounds can be added without editing source code.
 
-Model limitations (see paper.md for full discussion)
+Model limitations (see README.md and the JORS Software Metapaper for full discussion)
 ----------------------------------------------------
 - Validated pH range: 2.5-3.5 only. k_f_ref was measured at pH ~3.
 - Batch reactor only. No flow, residence time, or mass transfer.
@@ -140,6 +140,7 @@ def simulate(
         removal_final (float)  : fractional removal at t_end
         t90_min (float|None)   : time to 90% removal in minutes, or None if not reached
         fe_balance_error (float): max relative iron conservation error (quality check)
+        H2O2_mM_t (ndarray) : H2O2 concentration trajectory, mM
 
     Raises
     ------
