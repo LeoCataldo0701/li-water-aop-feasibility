@@ -47,7 +47,7 @@ result = simulate(
 print(f"Removal after 2 h: {result['removal_final'] * 100:.1f}%")
 print(f"Time to 90% removal: {result['t90_min']} min")
 
-costs = {"H2O2_per_mmol": 0.014, "Fe_per_mmol": 0.0557, "UV_per_min": 0.008}
+costs = {"H2O2_per_mmol": 4.8e-5, "Fe_per_mmol": 0.0557, "UV_per_min": 0.008}
 cost = reagent_cost_per_litre(10.0, 5.0, result["t90_min"], costs)
 if cost is not None:
     print(f"Reagent cost: ${cost:.4f}/L")
