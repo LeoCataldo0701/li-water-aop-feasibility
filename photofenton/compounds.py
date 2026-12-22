@@ -27,7 +27,7 @@ def load_compounds() -> dict:
     KeyError
         If a compound entry is missing a required field.
     """
-    with open(_DATA_FILE) as f:
+    with open(_DATA_FILE, encoding="utf-8") as f:
         raw = json.load(f)
 
     compounds = {}
