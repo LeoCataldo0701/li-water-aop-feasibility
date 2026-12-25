@@ -26,7 +26,7 @@ Data sources
 ------------
 Field conditions : USGS Finkelstein et al. (2025)
 PFAS levels      : Suffolk County DOHS BOMARC Site Investigations (2020, 2024)
-GAC removal      : EPA PFAS Fact Sheet (2020); Long et al. (2023)
+GAC removal      : EPA PFAS Fact Sheet (2020); Nakazawa et al. (2023)
 """
 import csv
 import sys
