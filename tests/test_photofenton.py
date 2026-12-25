@@ -196,7 +196,7 @@ class TestSimulate:
 class TestCostFunctions:
     def test_cost_matches_hand_calculation(self):
         # 10 mM H2O2 * 4.8e-5 + 0.005 mmol Fe * 0.0557 + 10 min * 0.008
-        expected = 10 * 0.014 + 5e-3 * 0.0557 + 10 * 0.008
+        expected = 10 * 4.8e-5 + 5e-3 * 0.0557 + 10 * 0.008
         assert reagent_cost_per_litre(10.0, 5.0, 10.0, COSTS) == pytest.approx(expected)
 
     def test_none_when_t90_not_reached(self):
