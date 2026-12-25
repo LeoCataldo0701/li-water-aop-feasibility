@@ -25,7 +25,7 @@
     "k_OH": 1.0e5,
     "k_OH_source": "Vecitis et al. 2008, J. Phys. Chem. A",
     "gac_removal_fraction": 0.70,
-    "gac_source": "EPA PFAS Fact Sheet 2020; Long et al. 2023",
+    "gac_source": "EPA PFAS Fact Sheet 2020; Nakazawa et al. 2023",
     "ny_mcl_ng_l": 10.0,
     "epa_mcl_ng_l": 4.0,
     "notes": "Long-chain PFAS. NY MCL 10 ng/L effective 2023. EPA MCL 4 ng/L (2024)."
