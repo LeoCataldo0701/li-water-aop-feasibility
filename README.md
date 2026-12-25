@@ -6,7 +6,7 @@ Batch photo-Fenton screening model and reagent cost estimator for PFAS destructi
 
 ## Statement of need
 
-Firefighting foam used at the BOMARC site in Westhampton Beach, New York, released PFAS into groundwater. Measured PFOA and PFOS reach up to 12 times New York's 10 ng/L limit. Granular activated carbon captures PFAS rather than destroying them, and it removes short-chain compounds such as PFBA poorly. Photo-Fenton oxidation can destroy PFAS, but planning a bench test requires estimates of dose, time, and reagent cost first.
+Firefighting foam used at the BOMARC site in Westhampton Beach, New York, released PFAS into groundwater. Measured PFOA and PFOS reach up to 10-12 times New York's 10 ng/L limit. Granular activated carbon captures PFAS rather than destroying them, and it removes short-chain compounds such as PFBA poorly. Photo-Fenton oxidation can destroy PFAS, but planning a bench test requires estimates of dose, time, and reagent cost first.
 
 `photofenton` provides that first-pass estimate. It reports PFAS removal, time to 90% removal, and reagent cost per litre and per microgram removed, and it labels which inputs are literature values, placeholders, or uncalibrated.
 
@@ -71,7 +71,7 @@ Expected output: a printed summary for each compound, `bomarc_summary.csv`, `bom
 python -m pytest tests/ -v
 ```
 
-Expected final line: `38 passed, 1 xfailed`. The expected failure documents a known gap against published data (see Validation).
+Expected final line: `40 passed, 1 xfailed`. The expected failure documents a known gap against published data (see Validation).
 
 ## Parameter status
 
@@ -97,7 +97,7 @@ We compared the model against Tang et al. (2012), *Chem. Eng. J.* 184, 156–162
 | PFOA removal at 1 h | 87.9% | 5.7% |
 | PFOA removal at 5 h | 95.2% | 5.7% |
 
-The gap is structural. Changing the photolysis constant tenfold moves the 5-hour result by less than one percentage point. The likely cause is two mechanisms the model omits: UV activation of the PFOA anion, and a Fe³⁺–PFOA complex that drives degradation after H₂O₂ is consumed. The test in `tests/test_validation.py` records this gap as an expected failure.
+The gap is structural. Changing the photolysis constant tenfold moves the 5-hour result by about one percentage point or less. The likely cause is two mechanisms the model omits: UV activation of the PFOA anion, and a Fe³⁺–PFOA complex that drives degradation after H₂O₂ is consumed. The test in `tests/test_validation.py` records this gap as an expected failure.
 
 ## Limitations
 
