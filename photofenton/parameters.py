@@ -38,6 +38,6 @@ def load_parameter_metadata() -> dict:
     dict
         Parameter names mapped to their full metadata dicts.
     """
-     with open(_DATA_FILE, encoding="utf-8") as f:
+    with open(_DATA_FILE, encoding="utf-8") as f:
         raw = json.load(f)
     return {k: v for k, v in raw.items() if not k.startswith("_")}
