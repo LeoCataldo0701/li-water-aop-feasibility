@@ -28,7 +28,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -e ".[dev]"
 ```
 
-Requirements: Python 3.9 or newer, numpy 1.24+, scipy 1.10+. Tests run on Python 3.11 and 3.12 in GitHub Actions.
+Requirements: Python 3.11 or newer, numpy 1.24+, scipy 1.10+. Tests run on Python 3.11 and 3.12 in GitHub Actions.
 
 ## Quick start
 
