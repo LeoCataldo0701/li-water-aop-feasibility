@@ -9,7 +9,7 @@ description = "Batch photo-Fenton kinetics and reagent cost screening for PFAS-c
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 keywords = ["PFAS", "water treatment", "advanced oxidation", "photo-Fenton", "environmental engineering"]
 classifiers = [
     "Development Status :: 3 - Alpha",
